@@ -2,7 +2,7 @@
 
 <!-- mcp-name: io.github.Oncorporation/filesystem-server -->
 
-Version: 0.1.4 — Last updated: 2026-10-13
+Version: 0.1.5 — Last updated: 2026-12-21
 
 Local MCP server for Visual Studio 2022+ that provides code-workspace functionality by giving AI agents selective access to project folders and files
 
