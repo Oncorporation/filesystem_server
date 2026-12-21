@@ -249,26 +249,38 @@ def show_mcp_help():
 # Load configuration
 allowed_dirs, allowed_extensions, config_source, allow_write = load_configuration()
 
+def _comparable_path(path: str) -> str:
+    """
+    Resolve symlinks and normalize case/separators so two paths can be
+    compared by components (normcase is case-insensitive on Windows only).
+    """
+    return os.path.normcase(os.path.realpath(normalize_path(path)))
+
 def is_allowed_path(path: str) -> bool:
     """
     Check if the given path is within one of the allowed directories.
+    Paths are compared by whole components after resolving symlinks, so an
+    allowed "D:/projects" does not also allow a sibling like "D:/projects-old".
     This check is case-insensitive on Windows.
     """
     if not allowed_dirs:
         return False
-    
-    # Normalize the input path for consistent comparison
-    normalized_path = normalize_path(path)
-    
+
+    try:
+        target = _comparable_path(path)
+    except (OSError, ValueError):
+        # e.g. an embedded NUL byte or a path the OS cannot resolve
+        return False
+
     for allowed in allowed_dirs:
-        # For Windows, compare paths case-insensitively
-        if os.name == 'nt':
-            if normalized_path.lower().startswith(allowed.lower()):
-                return True
-        else:
-            # For other OS, use case-sensitive comparison
-            if normalized_path.startswith(allowed):
-                return True
+        try:
+            root = _comparable_path(allowed)
+        except (OSError, ValueError):
+            continue
+        # Match the directory itself or anything below it, by whole components
+        prefix = root if root.endswith(os.sep) else root + os.sep
+        if target == root or target.startswith(prefix):
+            return True
     return False
 
 @mcp.tool()
