@@ -1,4 +1,8 @@
-﻿# FileSystem MCP Server
+﻿<p align="center">
+  <img src="https://raw.githubusercontent.com/Oncorporation/filesystem_server/master/images/filesystem_server.png" alt="FileSystem MCP Server" width="100%">
+</p>
+
+# FileSystem MCP Server
 
 <!-- mcp-name: io.github.Oncorporation/filesystem-server -->
 
