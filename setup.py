@@ -7,7 +7,7 @@ from setuptools import setup
 
 setup(
     name="filesystem-server",
-    version="0.1.5",
+    version="0.1.6",
     description="MCP server for filesystem access with command-line configuration",
     py_modules=["app"],
     python_requires=">=3.10",
@@ -29,5 +29,7 @@ setup(
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
     ],
 )
